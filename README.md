@@ -28,7 +28,6 @@ A regular chatbot does not know what your exam focuses on, may skip half a slide
 - **Skim or read deep:** every section has a one-line takeaway. Collapse them all to scan the main points, or expand a section for derivations and terms explained on the spot.
 - **Two outputs with figures and sources:** editable Markdown notes and single-file offline HTML study pages, plus one course overview page connecting all lectures. Key slide figures sit where the text discusses them, and each section cites slide pages or recording timestamps.
 - **Built-in review tools:** end-of-chapter self-test questions, a "didn't get this" marker, personal annotations, and a four-color highlighter.
-- **Which repo to pick:** use this skill when your exam is two or more weeks away. If it is less than two weeks away, use [last-minute-exam-prep](https://github.com/yangchenghan2515/last-minute-exam-prep) instead.
 
 You can also use it without past exams: give it just slides, handouts, or recordings to build regular study notes.
 
