@@ -1,0 +1,8 @@
+# 转写用（bootstrap.py 装进本地 .venv）
+faster-whisper==1.2.1
+
+# 可选：笔记里含 LaTeX 公式时才需要，构建期把公式转成 MathML。
+# 不装也不影响任何无公式的笔记；有公式却没装，md_to_fragments.py 会当场停机并提示这条命令。
+# 装在跑 md_to_fragments.py 的那个解释器下（不是 .venv）：
+#     python3 -m pip install --user latex2mathml
+# latex2mathml>=3.81

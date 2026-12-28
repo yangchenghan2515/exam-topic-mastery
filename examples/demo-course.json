@@ -1,0 +1,36 @@
+{
+  "course": {
+    "slug": "demo-gardening",
+    "eyebrow": "DEMO COURSE",
+    "title": "阳台种菜入门（虚构示例课）",
+    "subtitle": "学习笔记 · 3 讲全集",
+    "intro": "一门虚构课的课程清单示例，只演示字段写法。每讲含一份可编辑的 Markdown 源与一份学习优化的 HTML 学习页：浮动目录、分色重点、可折叠小节、SVG 概念图、代码一键复制、上下讲导航、章末自测。",
+    "instructors": "讲者甲 · 讲者乙",
+    "site": "https://example.org/",
+    "lecture_url_prefix": "https://example.org/lectures/",
+    "video_channel": "https://example.org/videos",
+    "notes_dir": "notes",
+    "index_href": "../index.html",
+    "path_note": "建议按顺序学习：选土和容器 → 播种育苗 → 浇水施肥。第 2、3 讲默认你已熟悉第 1 讲的容器和土壤。",
+    "footer": "课件骨架 + 视频补充合成；中文为主。<strong>页面零外部资源加载，可离线打开</strong>；正文中的课件、视频与延伸阅读链接为<strong>在线参考</strong>（点击需联网）。"
+  },
+  "reader": {
+    "line": "读者:养过盆栽、没种过菜的上班族;育苗、配土、施肥按不会处理",
+    "known": "给盆栽浇水、换盆",
+    "unknown": "配土比例、育苗条件、施肥时机",
+    "gotchas": "「水浇得越勤越好」这类日常印象与课程说法的冲突点",
+    "baseline_version": 1,
+    "confirmed": true,
+    "confirmation_basis": "explicit_user"
+  },
+  "groups": [
+    {"name": "准备", "sub": "Setup", "lectures": [1]},
+    {"name": "育苗", "sub": "Seedlings", "lectures": [2]},
+    {"name": "养护", "sub": "Care", "lectures": [3]}
+  ],
+  "lectures": [
+    {"num": 1, "stem": "L01-种子与土壤", "cn": "种子与土壤", "en": "Seeds and Soil", "date": "2030-03-01", "slug": "seeds-and-soil", "video_id": "VIDEO_ID_1", "short": "种子与土壤", "competency": "按菜的种类选容器、配土"},
+    {"num": 2, "stem": "L02-播种育苗", "cn": "播种育苗", "en": "Sowing and Seedlings", "date": "2030-03-08", "slug": "sowing", "video_id": "VIDEO_ID_2", "short": "播种育苗", "competency": "控制温度和湿度，把种子育成壮苗"},
+    {"num": 3, "stem": "L03-浇水施肥", "cn": "浇水施肥", "en": "Watering and Feeding", "date": "2030-03-15", "slug": "watering", "video_id": "VIDEO_ID_3", "short": "浇水施肥", "competency": "看土壤和叶色决定何时浇水、施肥"}
+  ]
+}

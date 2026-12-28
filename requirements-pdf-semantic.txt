@@ -1,0 +1,5 @@
+# Optional PDF semantic ingestion backend. Poppler remains the deterministic raw evidence layer.
+# Pinned: PyMuPDF 2.x ships no wheel for Intel Macs, so pip tries to compile it and fails. Needs Python 3.10+.
+pymupdf4llm==1.28.0
+pymupdf==1.28.0
+pymupdf-layout==1.28.0

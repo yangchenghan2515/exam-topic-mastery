@@ -1,0 +1,46 @@
+{
+  "unit": "demo",
+  "sources": [
+    {
+      "source_id": "U3-notes",
+      "path": "../materials/U3-notes.pdf",
+      "form": "notes",
+      "role": "source-core",
+      "official": true,
+      "unique_content": "正式定义、推导与结论",
+      "anchor": "p.1–20",
+      "authority_notes": "官方版"
+    },
+    {
+      "source_id": "U3-slides",
+      "path": "../materials/U3-slides.pdf",
+      "form": "slides",
+      "role": "source-core",
+      "official": true,
+      "unique_content": "课件独有的图和例子",
+      "anchor": "p.1–15",
+      "authority_notes": "官方版"
+    },
+    {
+      "source_id": "U3-transcript",
+      "path": "../materials/U3-transcript.txt",
+      "form": "transcript",
+      "role": "source-core",
+      "official": true,
+      "unique_content": "口头论证、问答与直觉",
+      "anchor": "全文",
+      "authority_notes": "本课录像转录"
+    },
+    {
+      "source_id": "U3-review",
+      "path": "../materials/U3-review.md",
+      "form": "derived",
+      "role": "retrieval",
+      "official": false,
+      "required": false,
+      "unique_content": "仅作检索入口，内容必须回溯原始源",
+      "anchor": "全文",
+      "authority_notes": "派生整理，不进入覆盖集"
+    }
+  ]
+}
