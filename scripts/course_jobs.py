@@ -356,7 +356,7 @@ def cmd_write(a, P: Path) -> int:
     parts = [p for p in parts if p]
     n = len(parts)
     parts[-1] = parts[-1] + aux
-    reads = "\n".join([f"   - 主源 `{s}`" for s in I["source"]] + [f"   - 补充源 `{s}`（只给「{t.SUPP_SECTION}」小节" + ("和考点、真题" if I["profile"] == "exam" else "") + "用）" for s in I["extra"]])
+    reads = "\n".join([f"   - 主源 `{s}`" for s in I["source"]] + [f"   - 补充源 `{s}`（讲次正文不用；给「{t.SUPP_SECTION}」小节" + ("、考点、真题" if I["profile"] == "exam" else "") + "和编者按用）" for s in I["extra"]])
     how = fields("正文怎么写", I["profile"])
     tested = sorted({g for s in body for g in goal_ids(s)}, key=I["goals"].index)
     exam_q = "；备考版再加 `exam:<考点编号.动作>`，一题一条" if profile == "exam" else ""   # 单放:3.12 以前 f-string 里不能再嵌同种引号

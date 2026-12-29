@@ -6,7 +6,7 @@
 ## headless `claude -p` 派轻量任务必须裁上下文（2026-09-01 实测）
 
 带 `--safe-mode --strict-mcp-config --tools <最小工具集> --exclude-dynamic-system-prompt-sections`：不裁时同一空转任务 75.2k 当量，裁后 3.2k。`--safe-mode` 连 hooks 一起关。`--output-format json` 自带 usage 与 `total_cost_usd`。
-逐页核对、写作和核对由当前会话派子代理，用不上这组旗：写作首轮上下文以前裁剪后 5.4k，子代理是 67k–74k；一份写作任务合计贵多少还没测。
+逐页核对、写作和核对由当前会话派子代理，用不上这组旗：写作首轮上下文以前裁剪后 5.4k，通用子代理是 67k–74k（2026-12-28 那台会话是 96k）；换成专用代理定义可以降到 1 万以内，花费对比见下文「压 Agent 子代理的开局上下文」一条。
 
 ## headless `claude -p` 可能被账号侧整体禁用（2026-10-18 实测，Claude Code 2.1.292）
 
@@ -35,7 +35,10 @@ Claude Code」）。09-29/30 同机同账号跑 135 个 headless judge 时还正
 - **退而求其次：压 Agent 子代理的开局上下文**。实测首轮：deep-reasoner / general-purpose（全工具）约 74k；
   claude-code-guide（只有 Bash、Read、WebFetch、WebSearch）约 53.5k → 工具 schema（含 MCP）约占 20k。
   其余约 54k 是系统提示 + 全局与项目 CLAUDE.md（课程 E 两份合计约 4.5 万字符）+ 技能清单。
-  给 writer/critic 定义一个 `tools: Read, Write, Edit, Bash` 的专用 agent，每轮约省 20k；CLAUDE.md 这块 Agent 子代理去不掉。
+  给 writer/critic 定义专用 agent：`tools:` 收窄到用得上的几个，再写 `omitClaudeMd: true`，CLAUDE.md、记忆索引、技能清单和延迟工具清单都不带。
+  （早先写的「CLAUDE.md 这块 Agent 子代理去不掉」已作废。）2026-12-28 在桌面 App 会话里实测一讲课程笔记（计划、写作两份、整篇核对）：
+  首轮约 96k → 写作代理 9.9k、核对代理 8.2k；一讲 $5.00 → $3.08，headless 那次 $3.51。产物没看到明显变差，只有一讲。
+  定义写成 `~/.claude/agents/note-writer.md`、`note-checker.md`（刚放进去的当回合认不到，下个回合就有了；还没有就新开会话）；本 skill 的课程模式在用（`models.md`「专用代理」），别的任务没试过。
 - **runner 子代理路线的实测成本**（课程 E v4，437 页，judge 用 Sonnet 5.5）：judge 140 个会话 $38.67
   （$0.088/页，缓存写占 64%、output 只占 20%），runner 24 个 $11.66（$0.027/页），合计 $0.115/页；
   v3 headless 路线（Sonnet 5）是 $0.142/页、output 占 57%。两边模型版本不同，差价不能全算在路线头上。

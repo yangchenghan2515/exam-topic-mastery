@@ -15,6 +15,20 @@
 - 选不到表里的强档，先告诉用户，让他定用哪一档，再开工。
 - 跨厂商冷读开不开、用哪一家，开工时问用户一次，结果写进 `course.json`。续做时不重问，只比一次：主会话和 `cross_vendor.vendor` 是同一家，这一轮就不跑，告诉用户换一家。
 
+## 专用代理（只有 Claude Code 有，可选）
+
+`note-writer`、`note-checker` 两份定义在 `templates/agents/`，复制到 `~/.claude/agents/` 才生效。它们不带 CLAUDE.md、记忆索引和 skill 清单，工具也收窄了。理由：通用子代理每个开局多带约 8.7 万 token；同一讲课程笔记（计划、写作两份、整篇核对）5.00 美元，换成这两份 3.08 美元（2026-12-28 各跑一次，官方价折算）。
+
+| 任务 | `subagent_type` | 工具 |
+|---|---|---|
+| 课程模式的本讲计划和写作（`writing_tasks.py` 的 `TASK`） | `note-writer` | Read、Write、Edit、Bash |
+| 整篇核对（`review_tasks.py note` 的 `TASK`） | `note-checker` | Read、Write |
+| 其他任务 | `general-purpose` | 全部 |
+
+- 会话认不到这两个类型时，照旧派 `general-purpose`，提示词和验收不变，告诉用户这次会贵一些。定义是本回合才放进去的，下个回合就认得到；还没有就新开会话。
+- 定义里没写模型，`model` 照 `TASK` 传；漏了会跟着主会话用强档，不报错。
+- 其他任务没试过。逐节核对、冷读和备考检查里，有的要在文件里按关键词搜，`note-checker` 没有搜索工具，不要直接套。
+
 ## 工具名对照
 
 skill 里照 Claude Code 的叫法写。在别的工具里照这张表换。
@@ -22,7 +36,7 @@ skill 里照 Claude Code 的叫法写。在别的工具里照这张表换。
 | skill 里的写法 | Claude Code | Antigravity（2026-12-28 实测） | Codex（未实测） |
 |---|---|---|---|
 | `<skill>`、`scripts/` | `~/.claude/skills/` 下本 skill 的目录 | `SKILL.md` 所在的目录，写绝对路径 | 同左 |
-| 用 Agent 工具派子代理 | Agent 工具，`subagent_type: "general-purpose"` | `invoke_subagent`，`TypeName: "self"`，`Role`（几个词的职位名）和 `Prompt` 必填。不用 `research`，它不能写文件 | 派 subagent，要求从空白上下文开始 |
+| 用 Agent 工具派子代理 | Agent 工具，`subagent_type: "general-purpose"`；课程模式和整篇核对见上文「专用代理」 | `invoke_subagent`，`TypeName: "self"`，`Role`（几个词的职位名）和 `Prompt` 必填。不用 `research`，它不能写文件 | 派 subagent，要求从空白上下文开始 |
 | `model: "opus"` / `"sonnet"` | 照写 | `Model: "pro"` / `"flash"` | 名字以 `-sol` / `-terra` 结尾的型号 |
 | `effort` | 照传 | 没有这个参数，不传 | 推理强度 |
 | `run_in_background: false`（前台等结果） | 照写 | 没有前台派法，一律后台。派完就结束这一回合，完成时系统会唤醒；不轮询，不 `sleep`。子代理也能这样再派子代理，完成消息会回到派它的那个 | 等 subagent 交回再往下做 |

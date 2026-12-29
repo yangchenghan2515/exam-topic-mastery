@@ -166,7 +166,7 @@ python3 scripts/build_index.py course.json index.html             # 多单元项
 
 图也写进 MD,两条通道(合同见 `md-note-spec.md`「视觉合同」):概念图直接嵌 `<figure class="diagram"><svg …>`(别用 CDATA);源图写 `<!-- visual: <唯一ID> source: <来源锚> -->` + `![图注〔图源:…〕](figures/x.png)`,PDF 源沿用 `<source_id>-pNNNN-<slug>` 与页锚，视频源用 `<source_id>-tHHMMSS-<slug>` 与时间区间(不伪造页码)。构建期转 data URI,MD 里留相对路径、别写 base64。视觉重点只在 MD 明示:核心公式前 `<!-- formula: key -->`,彩色重点段 `> [!ACCENT|INFO|EXAMPLE|SUCCESS|WARNING] 标题`;语义与密度上限见 `references/html-learning-spec.md`。
 
-需要脱离体例自定版式时才手写,此时读 `references/html-learning-spec.md`,并必须在 `templates/base.html` 基础上填内容(它已内置标记层、「← 总览」、导出 Markdown)。填 `<body data-project data-page>`(同一课程所有页同一 `data-project`,多单元项目由上面的 `build_index.py` 自动填);多页课程再读 `references/learning-records.md`。存量页迁移用 `python3 scripts/upgrade_study_interactions.py <pages…>`(幂等,不碰正文;没有记录面板的更老页面用 `enable_learning_records.py`,它会一起升级),之后重跑 `build_index.py`,不然总览徽标数不到。用户已在页面上做过标记的,重建后告诉他:改过的段落上的标记收进右侧「旧标记」面板,不删,可导出。重建存量页又要求「其余检查结果不变」时,先用没改的 MD 按现行工具链建一份对照页,分开工具链变化与本次改动。
+需要脱离体例自定版式时才手写,此时读 `references/html-learning-spec.md`,并必须在 `templates/base.html` 基础上填内容(它已内置标记层、「← 总览」、导出 Markdown)。填 `<body data-project data-page>`(同一课程所有页同一 `data-project`,多单元项目由上面的 `build_index.py` 自动填);多页课程再读 `references/learning-records.md`。存量页迁移用 `python3 scripts/upgrade_study_interactions.py <pages…>`(幂等,不碰正文;没有记录面板的更老页面用 `enable_learning_records.py`,它会一起升级),之后重跑 `build_index.py`,不然总览徽标数不到。用户已在页面上做过标记的,重建后告诉他:改过的段落上的标记收进右侧「旧标记」面板,不删,可导出。重建存量页又要求「其余检查结果不变」时,先用没改的 MD 按现行工具链建一份对照页,分开工具链变化与本次改动。只改旧笔记几处内容、样式要和其余单元一致时,不用现行脚本重建,照 `references/learning-records.md`「只改旧笔记的几处内容」。
 
 公式一律源码写 LaTeX、构建期 `latex2mathml` 渲成 MathML;它的静默坑(`display` 参数是字符串、未知命令原样泄漏、表格内 `\|` 降级成 `|`)见 `references/math-rendering.md`。
 
